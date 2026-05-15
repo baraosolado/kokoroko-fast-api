@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  kokoro-tts:
+    build: .
+    container_name: kokoro-tts
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Limita uso de memória para não estourar a VPS de 8GB
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+        reservations:
+          memory: 1G
+    # Persiste o cache do modelo HuggingFace entre restarts
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+
+volumes:
+  hf_cache:
